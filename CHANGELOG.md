@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- The `scope` rule's default deny list now includes `.agentgate.yml`. The guardrail's own config is part of its control plane, so a PR that edits it is flagged for owner review by default — the same way workflow, lockfile, and `infra/` changes already are.
+
 ## [1.1.0] - 2026-06-28
 
 ### Added

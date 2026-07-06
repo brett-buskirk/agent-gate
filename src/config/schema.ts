@@ -21,7 +21,13 @@ export const ConfigSchema = z.object({
           allow: z.array(z.string()).optional(),
           deny: z
             .array(z.string())
-            .default(['.github/workflows/**', 'infra/**', '**/*.lock', 'package-lock.json']),
+            .default([
+              '.agentgate.yml',
+              '.github/workflows/**',
+              'infra/**',
+              '**/*.lock',
+              'package-lock.json',
+            ]),
         })
         .default({}),
       diff_size: z
