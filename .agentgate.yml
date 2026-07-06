@@ -29,6 +29,7 @@ rules:
       - "LICENSE"
       - "action.yml"
     deny:
+      - ".agentgate.yml"
       - "infra/**"
       - "**/.env"
   diff_size:
