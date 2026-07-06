@@ -1,6 +1,6 @@
 # Roadmap
 
-## Shipped (v0.1.0 → v1.0.0)
+## Shipped (v0.1.0 → v1.2.0)
 
 - [x] All six MVP rules with fixture tests — `secrets`, `scope`, `diff_size`, `tests_required`, `dependencies`, `dangerous_patterns`
 - [x] CLI — `agent-gate check` (default-branch auto-detection, `--json`) and `agent-gate init`

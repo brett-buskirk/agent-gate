@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-07-06
+
 ### Changed
 - The `scope` rule's default deny list now includes `.agentgate.yml`. The guardrail's own config is part of its control plane, so a PR that edits it is flagged for owner review by default — the same way workflow, lockfile, and `infra/` changes already are.
 
@@ -57,7 +59,8 @@ First stable release. The rule set and `.agentgate.yml` schema are now considere
 - Published to npm as [`@brett.buskirk/agent-gate`](https://www.npmjs.com/package/@brett.buskirk/agent-gate), exposing the `agent-gate` and `agentgate` CLI binaries.
 - Repo scaffolding: issue templates (bug, feature, rule request), PR template, branch protection on `main`.
 
-[Unreleased]: https://github.com/brett-buskirk/agent-gate/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/brett-buskirk/agent-gate/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/brett-buskirk/agent-gate/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/brett-buskirk/agent-gate/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/brett-buskirk/agent-gate/compare/v0.2.1...v1.0.0
 [0.2.1]: https://github.com/brett-buskirk/agent-gate/compare/v0.2.0...v0.2.1

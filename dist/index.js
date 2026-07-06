@@ -34876,7 +34876,13 @@ exports.ConfigSchema = zod_1.z.object({
             allow: zod_1.z.array(zod_1.z.string()).optional(),
             deny: zod_1.z
                 .array(zod_1.z.string())
-                .default(['.github/workflows/**', 'infra/**', '**/*.lock', 'package-lock.json']),
+                .default([
+                '.agentgate.yml',
+                '.github/workflows/**',
+                'infra/**',
+                '**/*.lock',
+                'package-lock.json',
+            ]),
         })
             .default({}),
         diff_size: zod_1.z
