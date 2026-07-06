@@ -32,6 +32,15 @@ describe('scope rule', () => {
     expect(findings.some((f) => f.file?.startsWith('infra/'))).toBe(true);
   });
 
+  it('flags edits to the guardrail config (.agentgate.yml) by default', () => {
+    const diff = fixture('dirty-scope-config.diff');
+    const findings = scopeRule.run(diff, defaults);
+    expect(findings).toHaveLength(1);
+    expect(findings[0].file).toBe('.agentgate.yml');
+    expect(findings[0].severity).toBe('error');
+    expect(findings[0].message).toMatch(/denied path/);
+  });
+
   it('flags files outside the allow list when allow is configured', () => {
     const config = ConfigSchema.parse({
       version: 1,
