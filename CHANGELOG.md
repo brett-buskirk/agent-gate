@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+- Pin transitive `undici` to `^6.27.0` via `overrides`, resolving 9 advisories (high/critical) that reached the shipped Action through `@actions/*` → `@actions/http-client` → `undici@5.29.0`. Real exposure was low (the Action only calls `api.github.com` over HTTPS with the workflow token), but this clears the shipped chain. The modern `@actions/*` majors that carry a patched `undici` are ESM-only and break the ncc CommonJS bundle, so the override is the surgical fix; see [#6](https://github.com/brett-buskirk/agent-gate/issues/6).
+
 ## [1.2.0] - 2026-07-06
 
 ### Changed

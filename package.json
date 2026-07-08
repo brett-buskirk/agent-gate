@@ -65,5 +65,8 @@
   "bugs": {
     "url": "https://github.com/brett-buskirk/agent-gate/issues"
   },
-  "homepage": "https://github.com/brett-buskirk/agent-gate#readme"
+  "homepage": "https://github.com/brett-buskirk/agent-gate#readme",
+  "overrides": {
+    "undici": "^6.27.0"
+  }
 }
