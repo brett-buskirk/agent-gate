@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-07-08
+
 ### Security
 - Pin transitive `undici` to `^6.27.0` via `overrides`, resolving 9 advisories (high/critical) that reached the shipped Action through `@actions/*` → `@actions/http-client` → `undici@5.29.0`. Real exposure was low (the Action only calls `api.github.com` over HTTPS with the workflow token), but this clears the shipped chain. The modern `@actions/*` majors that carry a patched `undici` are ESM-only and break the ncc CommonJS bundle, so the override is the surgical fix; see [#6](https://github.com/brett-buskirk/agent-gate/issues/6).
 
@@ -62,7 +64,8 @@ First stable release. The rule set and `.agentgate.yml` schema are now considere
 - Published to npm as [`@brett.buskirk/agent-gate`](https://www.npmjs.com/package/@brett.buskirk/agent-gate), exposing the `agent-gate` and `agentgate` CLI binaries.
 - Repo scaffolding: issue templates (bug, feature, rule request), PR template, branch protection on `main`.
 
-[Unreleased]: https://github.com/brett-buskirk/agent-gate/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/brett-buskirk/agent-gate/compare/v1.2.1...HEAD
+[1.2.1]: https://github.com/brett-buskirk/agent-gate/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/brett-buskirk/agent-gate/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/brett-buskirk/agent-gate/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/brett-buskirk/agent-gate/compare/v0.2.1...v1.0.0
