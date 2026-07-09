@@ -26,6 +26,13 @@ describe('dependencies rule', () => {
     expect(findings[0].file).toBe('package.json');
   });
 
+  it('flags a manifest that only removes lines (deletions, no additions)', () => {
+    const diff = fixture('deps-deletions-only.diff');
+    const findings = dependenciesRule.run(diff, defaults);
+    expect(findings).toHaveLength(1);
+    expect(findings[0].file).toBe('package.json');
+  });
+
   it('is skipped when enabled: false', () => {
     const config = ConfigSchema.parse({
       version: 1,
