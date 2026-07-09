@@ -51,6 +51,20 @@ describe('detectBaseBranch', () => {
     }
   });
 
+  it('falls back to the origin/main tracking ref when origin/HEAD is unset', () => {
+    const upstream = mkdtempSync(join(tmpdir(), 'agentgate-upstream-'));
+    try {
+      initRepo(upstream, 'main');
+      git(`clone ${upstream} ${dir}/clone`, dir);
+      const clone = join(dir, 'clone');
+      // Drop origin/HEAD so detection falls through to the origin/* candidate loop.
+      git('remote set-head origin --delete', clone);
+      expect(detectBaseBranch(clone)).toBe('origin/main');
+    } finally {
+      rmSync(upstream, { recursive: true, force: true });
+    }
+  });
+
   it('falls back to main when not in a git repo', () => {
     expect(detectBaseBranch(dir)).toBe('main');
   });

@@ -21,9 +21,13 @@ describe('colorEnabled', () => {
 });
 
 describe('c helpers', () => {
-  it('return strings (color disabled in the non-TTY test environment)', () => {
+  it('return the input unchanged when color is disabled (non-TTY test env)', () => {
+    // Exercises every helper so none regress to unused.
     expect(c.green('ok')).toBe('ok');
+    expect(c.yellow('warn')).toBe('warn');
     expect(c.red('bad')).toBe('bad');
+    expect(c.cyan('info')).toBe('info');
     expect(c.bold('hi')).toBe('hi');
+    expect(c.dim('faint')).toBe('faint');
   });
 });
